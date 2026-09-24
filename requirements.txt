@@ -4,4 +4,4 @@ pandas
 scikit-learn
 python-dotenv
 anthropic
-
+pdfplumber
