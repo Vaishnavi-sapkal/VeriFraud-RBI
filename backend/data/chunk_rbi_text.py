@@ -93,13 +93,14 @@ def chunk_document(text: str) -> list[dict[str, object]]:
     chunks: list[dict[str, object]] = []
     current: list[str] = []
     current_words = 0
+    chunk_paragraph = ""
 
     def flush() -> None:
-        nonlocal current, current_words
+        nonlocal current, current_words, chunk_paragraph
         if not current:
             return
         heading = " — ".join(part for part in (chapter, section) if part)
-        citation = f"{heading}{f', Para {paragraph}' if paragraph else ''} (page {page})"
+        citation = f"{heading}{f', Para {chunk_paragraph}' if chunk_paragraph else ''} (page {page})"
         body = "\n\n".join(current)
         chunks.append(
             {
@@ -112,7 +113,7 @@ def chunk_document(text: str) -> list[dict[str, object]]:
                 "text": f"{heading}\n\n{body}",
             }
         )
-        current, current_words = [], 0
+        current, current_words, chunk_paragraph = [], 0, ""
 
     for block in paragraphs(text):
         page_match = PAGE_RE.match(block)
@@ -148,6 +149,8 @@ def chunk_document(text: str) -> list[dict[str, object]]:
             piece_words = word_count(piece)
             if current and current_words + piece_words > MAX_WORDS:
                 flush()
+            if not current:
+                chunk_paragraph = paragraph
             current.append(piece)
             current_words += piece_words
             if current_words >= MIN_WORDS:
