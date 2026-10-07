@@ -1,9 +1,7 @@
-fastapi
-uvicorn
-pandas
-scikit-learn
-python-dotenv
-anthropic
-pdfplumber
-chromadb
-sentence-transformers
+pandas==3.0.6
+scikit-learn==1.9.1
+python-dotenv==1.2.3
+pdfplumber==0.11.10
+chromadb==1.5.9
+sentence-transformers==6.1.0
+google-genai==2.25.0

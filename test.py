@@ -1,9 +1,4 @@
-﻿"""
-End-to-end test of the 4-agent fraud detection pipeline:
-detect() -> retrieve() -> draft() -> verify()
-"""
-
-import json
+﻿import json
 
 from backend.agents.detection import detect
 from backend.agents.retrieval import retrieve

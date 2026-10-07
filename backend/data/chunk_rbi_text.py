@@ -1,4 +1,3 @@
-"""Chunk extracted RBI directions while retaining useful citation context."""
 
 import json
 from pathlib import Path
@@ -10,8 +9,7 @@ SOURCE_TEXT = DATA_DIR / "rbi_fraud_directions_2026.txt"
 OUTPUT_JSONL = DATA_DIR / "rbi_fraud_chunks.jsonl"
 MIN_WORDS = 300
 MAX_WORDS = 500
-# These chapters cover early detection, red flagging, and reporting—the material
-# needed for transfer/structuring and mule-account cash-out retrieval.
+
 RELEVANT_CHAPTERS = ("Chapter III", "Chapter IV", "Chapter V", "Chapter VI")
 
 CHAPTER_RE = re.compile(r"^Chapter\s+[IVXLC]+\b.*", re.IGNORECASE)
@@ -25,7 +23,7 @@ def word_count(text: str) -> int:
 
 
 def paragraphs(text: str) -> list[str]:
-    """Join wrapped PDF lines, preserving page and chapter/section markers."""
+    
     blocks: list[str] = []
     body: list[str] = []
     current_page = 0
@@ -43,7 +41,6 @@ def paragraphs(text: str) -> list[str]:
         if page_match:
             flush_body()
             current_page = int(page_match.group(1))
-            # Pages 1-2 are the table of contents, not source guidance.
             if current_page >= 3:
                 blocks.append(line)
             continue
@@ -52,7 +49,6 @@ def paragraphs(text: str) -> list[str]:
         if CHAPTER_RE.match(line) or SECTION_RE.match(line):
             flush_body()
             blocks.append(line)
-        # Ignore repeated running titles and printed page numbers.
         elif line.startswith("RBI (CBs - Fraud Risk Management)") or line.isdigit():
             flush_body()
         else:
@@ -62,7 +58,6 @@ def paragraphs(text: str) -> list[str]:
 
 
 def split_long_block(block: str) -> list[str]:
-    """Split an unusually long paragraph by sentences, then words as a fallback."""
     sentences = re.split(r"(?<=[.!?])\s+", block)
     pieces: list[str] = []
     current: list[str] = []
@@ -84,7 +79,6 @@ def split_long_block(block: str) -> list[str]:
 
 
 def chunk_document(text: str) -> list[dict[str, object]]:
-    """Return relevant 300-500 word chunks, labelled with RBI headings."""
     chapter = "Introduction"
     section = ""
     paragraph = ""

@@ -1,13 +1,3 @@
-"""
-Module 4 — Verification Agent (Gemini version)
-backend/agents/verification.py
-
-Takes the case report (Module 3 output), the original flagged transaction
-(Module 1 output), and the retrieved RBI provisions (Module 2 output), and
-asks Gemini to extract every material claim in the report and verify each
-one against the correct source of truth.
-"""
-
 import os
 import json
 from dotenv import load_dotenv
@@ -18,9 +8,8 @@ load_dotenv()
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 
-# Forces Gemini's output into this exact shape — same approach as investigation.py
 CLAIMS_SCHEMA = {
     "type": "ARRAY",
     "items": {
@@ -104,20 +93,6 @@ TASK:
 
 
 def verify(report: dict, transaction: dict, provisions: list[dict]) -> list[dict]:
-    """
-    Verify every material claim in a case report against the transaction data
-    and retrieved RBI provisions.
-
-    Args:
-        report: dict as returned by draft() (summary, pattern, evidence,
-                classification, reasoning, regulatory_reference)
-        transaction: dict of transaction fields, same one passed to draft()
-        provisions: list of dicts with 'citation' and 'text' keys, as returned by retrieve()
-
-    Returns:
-        list of claim dicts: claim_text, claim_type, verification_status, failure_type.
-        On parse failure, returns an empty list rather than crashing the caller.
-    """
     report_text = _format_report(report)
     prompt = _build_verification_prompt(report_text, transaction, provisions)
 
@@ -142,7 +117,6 @@ def verify(report: dict, transaction: dict, provisions: list[dict]) -> list[dict
         print(f"[verify()] Raw response was: {raw_text}")
         return []
 
-    # Normalize "None" string back to actual null, matching your CLAIM table convention
     for c in claims:
         if c.get("failure_type") == "None":
             c["failure_type"] = None

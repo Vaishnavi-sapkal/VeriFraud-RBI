@@ -1,12 +1,3 @@
-"""
-Module 3 — Investigation Agent (Gemini version)
-backend/agents/investigation.py
-
-Takes a flagged transaction (Module 1 output) and the retrieved RBI
-provisions relevant to its fraud category (Module 2 output), and asks
-Gemini to draft a structured fraud case report.
-"""
-
 import os
 import json
 from dotenv import load_dotenv
@@ -17,10 +8,8 @@ load_dotenv()
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 
-# Forces Gemini's output to match this exact shape — this is the built-in
-# alternative to Claude's "please respond with ONLY valid JSON" instruction.
 REPORT_SCHEMA = {
     "type": "OBJECT",
     "properties": {
@@ -43,7 +32,6 @@ REPORT_SCHEMA = {
 
 
 def _build_prompt(transaction: dict, provisions: list[dict]) -> str:
-    """Assemble the investigation prompt from a transaction and its retrieved RBI provisions."""
 
     txn_lines = "\n".join(f"- {k}: {v}" for k, v in transaction.items())
 
@@ -73,18 +61,6 @@ Analyze the transaction against the retrieved RBI provisions above and produce a
 
 
 def draft(transaction: dict, provisions: list[dict]) -> dict:
-    """
-    Generate a fraud investigation case report for a flagged transaction.
-
-    Args:
-        transaction: dict of transaction fields (e.g. df.iloc[0].to_dict())
-        provisions: list of dicts with 'citation' and 'text' keys, as returned by retrieve()
-
-    Returns:
-        dict with keys: summary, pattern, evidence, classification, reasoning,
-        regulatory_reference. On parse failure, returns a dict with 'error' and
-        'raw_response' instead, so a bad response never crashes the caller.
-    """
     prompt = _build_prompt(transaction, provisions)
 
     response = client.models.generate_content(

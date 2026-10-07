@@ -1,5 +1,3 @@
-"""Retrieve citation-backed RBI guidance from the persistent Chroma index."""
-
 from pathlib import Path
 
 import chromadb
@@ -14,11 +12,6 @@ TOP_K = 3
 
 
 def retrieve(category: str) -> list[dict[str, str]]:
-    """Return the most relevant RBI chunks for a fraud category or query.
-
-    The Chroma collection and its embeddings must first be created with
-    ``backend/data/build_rbi_collection.py``.
-    """
     query = category.strip()
     if not query:
         raise ValueError("category must be a non-empty fraud category or query")

@@ -1,19 +1,7 @@
-"""Rule-based transaction fraud detection.
-
-The public ``detect`` interface is deliberately model-agnostic so it can later
-be backed by a trained classifier without changing pipeline callers.
-"""
-
 from typing import Any
 
 
 def detect(transaction: dict[str, Any]) -> dict[str, bool | str | float]:
-    """Classify a PaySim-style transaction using transparent starter rules.
-
-    Expected fields include ``isFraud``, ``isFlaggedFraud``, ``amount``,
-    ``oldbalanceOrg``, ``newbalanceOrig``, ``oldbalanceDest``, and
-    ``newbalanceDest``. Missing numeric fields are treated as zero.
-    """
     is_fraud = transaction.get("isFraud", 0) == 1
     is_flagged = transaction.get("isFlaggedFraud", 0) == 1
     suspicious = is_fraud or is_flagged
@@ -47,7 +35,6 @@ def detect(transaction: dict[str, Any]) -> dict[str, bool | str | float]:
 
 
 def _number(value: Any) -> float:
-    """Return a numeric value, treating absent or malformed values as zero."""
     try:
         return float(value or 0)
     except (TypeError, ValueError):
