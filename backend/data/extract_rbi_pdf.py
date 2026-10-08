@@ -1,4 +1,3 @@
-"""Extract page-level text from the RBI fraud directions PDF."""
 
 from pathlib import Path
 import re
@@ -7,7 +6,6 @@ import sys
 import pdfplumber
 
 
-# Windows terminals may use cp1252 while RBI PDFs contain Unicode characters.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
 
@@ -19,12 +17,10 @@ PREVIEW_PAGES = 3
 
 
 def clean_preview(text: str) -> str:
-    """Make PDF line breaks readable in console output without altering output."""
     return re.sub(r"\s+", " ", text).strip()
 
 
 def extract_pdf(source: Path = SOURCE_PDF, output: Path = OUTPUT_TEXT) -> int:
-    """Write extracted text page by page and return the number of pages read."""
     if not source.is_file():
         raise FileNotFoundError(f"RBI PDF not found: {source}")
 
