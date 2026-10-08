@@ -1,11 +1,13 @@
 import json
+
 import pandas as pd
 
 from backend.agents.detection import detect
-from backend.agents.retrieval import retrieve
 from backend.agents.investigation import draft
+from backend.agents.retrieval import retrieve
 from backend.agents.verification import verify
 from backend.utils.privacy import mask_pii
+
 
 def test_full_chain(transaction: dict):
     print("=== STEP 1: detect() ===")
@@ -51,7 +53,12 @@ def test_full_chain(transaction: dict):
 
 if __name__ == "__main__":
     mixed_df = pd.read_csv("backend/data/flagged_transactions.csv")
-    outcomes = {"true_positive": 0, "false_positive": 0, "true_negative": 0, "false_negative": 0}
+    outcomes = {
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+    }
 
     for _, row in mixed_df.iterrows():
         transaction = row.to_dict()
@@ -74,5 +81,5 @@ if __name__ == "__main__":
     print(f"False Negatives: {outcomes['false_negative']}")
 
     print("FULL PIPELINE TEST")
-    transaction = mixed_df.iloc[0].to_dict()
+    transaction = mixed_df.iloc[10].to_dict()
     test_full_chain(transaction)
