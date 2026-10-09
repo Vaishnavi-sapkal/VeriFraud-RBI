@@ -1,0 +1,2678 @@
+{
+  "per_transaction": [
+    {
+      "transaction_index": 19,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "step 652",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "cash-out transaction of 80,397.86",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "account ACC_274f69",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "new balance of zero",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account ACC_6a5db6",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "balance from 80,397.86 to 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 652, a cash-out transaction of 80,397.86 was executed from account ACC_274f69, draining the entire available balance and leaving a new balance of zero. The funds were transferred to destination account ACC_6a5db6, significantly increasing its balance.",
+        "pattern": "account draining",
+        "evidence": [
+          "type: CASH_OUT",
+          "amount: 80397.86",
+          "oldbalanceOrg: 80397.86",
+          "newbalanceOrig: 0.0"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction shows a complete sweep of funds out of the origin account in a single cash-out operation, reducing its balance from 80,397.86 to 0.0. According to RBI provisions on monitoring non-credit and digital transactions, such sudden and complete exhaustion of funds points toward unauthorized digital banking transactions or account takeover, necessitating immediate EWS review and monitoring for fraudulent misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 652, a cash-out transaction of 90,397.86 was executed from account ACC_274f69, draining the entire available balance and leaving a new balance of zero. The funds were transferred to destination account ACC_6a5db6, significantly increasing its balance.",
+        "pattern": "account draining",
+        "evidence": [
+          "type: CASH_OUT",
+          "amount: 90397.86",
+          "oldbalanceOrg: 90397.86",
+          "newbalanceOrig: 0.0"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction shows a complete sweep of funds out of the origin account in a single cash-out operation, reducing its balance from 90,397.86 to 0.0. According to RBI provisions on monitoring non-credit and digital transactions, such sudden and complete exhaustion of funds points toward unauthorized digital banking transactions or account takeover, necessitating immediate EWS review and monitoring for fraudulent misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "At step 652, a cash-out transaction of 90,397.86 was executed from account ACC_274f69",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "reducing its balance from 90,397.86 to 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "At step 652, a cash-out transaction of 90,397.86 was executed from account ACC_274f69",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "At step 652, a cash-out transaction of 80,397.86 was executed from account ACC_FAKE1234, draining the entire available balance and leaving a new balance of zero.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 153,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "ACC_751267",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "660746.19 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "660746.19",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_05ddb6",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "935791.84 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "1596538.03 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 193, an account holder (ACC_751267) executed a full balance cash out of 660746.19 INR, reducing their entire deposit balance from 660746.19 to zero in a single transaction. The funds were instantly transferred to a destination account (ACC_05ddb6) which already held a substantial balance of 935791.84 INR, increasing its total balance to 1596538.03 INR.",
+        "pattern": "account draining",
+        "evidence": [
+          "amount: 660746.19",
+          "oldbalanceOrg: 660746.19",
+          "newbalanceOrig: 0.0",
+          "type: CASH_OUT",
+          "oldbalanceDest: 935791.84",
+          "newbalanceDest: 1596538.03"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction exhibits classic indicators of account draining, where the entirety of the originating account's balance (660746.19 INR) is liquidated and transferred out in one lump sum via a CASH_OUT operation, leaving a zero balance. In accordance with RBI Master Directions under Chapter IV, banks are required to monitor non-credit and digital banking transactions continuously through robust EWS systems to detect unusual activities and prevent potential fraud involving unauthorized siphoning of funds.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 193, an account holder (ACC_751267) executed a full balance cash out of 670746.19 INR, reducing their entire deposit balance from 670746.19 to zero in a single transaction. The funds were instantly transferred to a destination account (ACC_05ddb6) which already held a substantial balance of 935791.84 INR, increasing its total balance to 1596538.03 INR.",
+        "pattern": "account draining",
+        "evidence": [
+          "amount: 670746.19",
+          "oldbalanceOrg: 670746.19",
+          "newbalanceOrig: 0.0",
+          "type: CASH_OUT",
+          "oldbalanceDest: 935791.84",
+          "newbalanceDest: 1596538.03"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction exhibits classic indicators of account draining, where the entirety of the originating account's balance (670746.19 INR) is liquidated and transferred out in one lump sum via a CASH_OUT operation, leaving a zero balance. In accordance with RBI Master Directions under Chapter IV, banks are required to monitor non-credit and digital banking transactions continuously through robust EWS systems to detect unusual activities and prevent potential fraud involving unauthorized siphoning of funds.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "balance cash out of 670746.19 INR",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "reducing their entire deposit balance from 670746.19 to zero",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "destination account (ACC_05ddb6) which already held a substantial balance of 935791.84 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "increasing its total balance to 1596538.03 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "originating account's balance (670746.19 INR)",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "balance cash out of 670746.19 INR",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 78,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "account ACC_71927a initiated a payment of 24768.57 INR to destination account ACC_5d014e",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "depletion of the originating account's balance from 21573.0 INR to 0.0 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 321, account ACC_71927a initiated a payment of 24768.57 INR to destination account ACC_5d014e, resulting in the total depletion of the originating account's balance from 21573.0 INR to 0.0 INR. Both the source and destination balances exhibit characteristics of a complete sweep or pass-through transaction.",
+        "pattern": "account draining",
+        "evidence": [
+          "step: 321",
+          "type: PAYMENT",
+          "amount: 24768.57",
+          "oldbalanceOrg: 21573.0",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction shows a total liquidation of funds from the origin account (ACC_71927a) leaving a zero balance, which aligns with digital payment fraud and account draining typologies. Under the RBI Master Directions, banks are required to monitor non-credit related and digital platform transactions robustly using early warning systems (EWS) to detect unusual activities and prevent potential fraud in real-time.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 321, account ACC_71927a initiated a payment of 34768.57 INR to destination account ACC_5d014e, resulting in the total depletion of the originating account's balance from 21573.0 INR to 0.0 INR. Both the source and destination balances exhibit characteristics of a complete sweep or pass-through transaction.",
+        "pattern": "account draining",
+        "evidence": [
+          "step: 321",
+          "type: PAYMENT",
+          "amount: 34768.57",
+          "oldbalanceOrg: 21573.0",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction shows a total liquidation of funds from the origin account (ACC_71927a) leaving a zero balance, which aligns with digital payment fraud and account draining typologies. Under the RBI Master Directions, banks are required to monitor non-credit related and digital platform transactions robustly using early warning systems (EWS) to detect unusual activities and prevent potential fraud in real-time.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "account ACC_71927a initiated a payment of 34768.57 INR to destination account ACC_5d014e",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "resulting in the total depletion of the originating account's balance from 21573.0 INR to 0.0 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "account ACC_71927a initiated a payment of 34768.57 INR to destination account ACC_5d014e",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account ACC_FAKE1234 initiated a payment of 24768.57 INR to destination account ACC_5d014e",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 15,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "2,251,225.38",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_8b3dde",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_f3005f",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "A large transfer of 2,251,225.38 was initiated from account ACC_8b3dde, draining its entire balance down to 0.0 in a single step. The destination account ACC_f3005f also ended with a zero balance, indicating immediate pass-through or layering activity.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "Transfer amount of 2,251,225.38 equals the entire old balance of the originating account (oldbalanceOrg: 2251225.38)",
+          "Originating account balance is completely wiped out to 0.0 (newbalanceOrig: 0.0)",
+          "Destination account shows zero starting and ending balances (oldbalanceDest: 0.0, newbalanceDest: 0.0), highly characteristic of a pass-through mule account that immediately transfers funds onward"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic indicators of digital payment fraud and money mule account activity where an account is fully drained in a single high-value transfer. Under the RBI Master Directions, banks are mandated to closely monitor digital transactions and unusual activities, specifically in non-KYC compliant and money mule accounts, to prevent unauthorized transfers and ensure suspicious electronic banking transactions are investigated and reported.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "A large transfer of 2,261,225.38 was initiated from account ACC_8b3dde, draining its entire balance down to 0.0 in a single step. The destination account ACC_f3005f also ended with a zero balance, indicating immediate pass-through or layering activity.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "Transfer amount of 2,261,225.38 equals the entire old balance of the originating account (oldbalanceOrg: 2261225.38)",
+          "Originating account balance is completely wiped out to 0.0 (newbalanceOrig: 0.0)",
+          "Destination account shows zero starting and ending balances (oldbalanceDest: 0.0, newbalanceDest: 0.0), highly characteristic of a pass-through mule account that immediately transfers funds onward"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic indicators of digital payment fraud and money mule account activity where an account is fully drained in a single high-value transfer. Under the RBI Master Directions, banks are mandated to closely monitor digital transactions and unusual activities, specifically in non-KYC compliant and money mule accounts, to prevent unauthorized transfers and ensure suspicious electronic banking transactions are investigated and reported.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "Transfer amount of 2,261,225.38",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 2261225.38",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "Transfer amount of 2,261,225.38",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "originating account ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Regulatory Reference: Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 24,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "step 536",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_a83540",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "285382.07",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_de0aab",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg equals 285382.07",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig is 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "100 percent drainage of the originating account",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest is 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest equals the full transaction amount of 285382.07",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 536, an account named ACC_a83540 experienced a total drawdown of its balance, transferring the exact sum of 285382.07 via a CASH_OUT transaction to destination account ACC_de0aab. The destination account went from a zero balance to holding the exact transferred amount, demonstrating classic pass-through characteristics.",
+        "pattern": "mule-account pass-through",
+        "evidence": [
+          "oldbalanceOrg equals 285382.07 and newbalanceOrig is 0.0, showing 100 percent drainage of the originating account",
+          "oldbalanceDest is 0.0 and newbalanceDest equals the full transaction amount of 285382.07",
+          "Transaction type is CASH_OUT occurring in a single step (536)"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete liquidation of funds from the originating account into a previously zero-balance destination account via a cash-out transaction matches indicators of a money mule pass-through operation. Under RBI provisions, banks are explicitly instructed to remain vigilant in monitoring non-KYC compliant and money mule accounts to contain unauthorized or fraudulent transactions and prevent misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 536, an account named ACC_a83540 experienced a total drawdown of its balance, transferring the exact sum of 295382.07 via a CASH_OUT transaction to destination account ACC_de0aab. The destination account went from a zero balance to holding the exact transferred amount, demonstrating classic pass-through characteristics.",
+        "pattern": "mule-account pass-through",
+        "evidence": [
+          "oldbalanceOrg equals 295382.07 and newbalanceOrig is 0.0, showing 100 percent drainage of the originating account",
+          "oldbalanceDest is 0.0 and newbalanceDest equals the full transaction amount of 295382.07",
+          "Transaction type is CASH_OUT occurring in a single step (536)"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete liquidation of funds from the originating account into a previously zero-balance destination account via a cash-out transaction matches indicators of a money mule pass-through operation. Under RBI provisions, banks are explicitly instructed to remain vigilant in monitoring non-KYC compliant and money mule accounts to contain unauthorized or fraudulent transactions and prevent misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "transferring the exact sum of 295382.07 via a CASH_OUT transaction",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg equals 295382.07 and newbalanceOrig is 0.0",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "newbalanceDest equals the full transaction amount of 295382.07",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "transferring the exact sum of 295382.07 via a CASH_OUT transaction",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account named ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 68,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "step 625",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "account ACC_c89e51",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "TRANSFER of 2654302.46 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account ACC_297426",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "from 2654302.46 to 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 625, account ACC_c89e51 executed a complete account-draining TRANSFER of 2654302.46 INR to destination account ACC_297426. The originator account's balance was entirely wiped out from 2654302.46 to 0.0 with no remaining balance, matching typical digital payment fraud characteristics.",
+        "pattern": "Account-draining transfer / full balance evacuation",
+        "evidence": [
+          "step: 625",
+          "type: TRANSFER",
+          "amount: 2654302.46",
+          "oldbalanceOrg: 2654302.46",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Fraudulent Electronic Banking Transaction",
+        "reasoning": "The transaction exhibits classic indicators of digital payment fraud where the entire available balance of the origin account is transferred out in a single instance, leaving the account completely depleted. Under RBI provisions, banks are required to monitor digital platforms and non-credit transactions to identify unusual patterns and report suspected fraudulent transactions to the Central Payments Fraud Information Registry and subsequently through Fraud Monitoring Returns if concluded as fraud.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 625, account ACC_c89e51 executed a complete account-draining TRANSFER of 2664302.46 INR to destination account ACC_297426. The originator account's balance was entirely wiped out from 2664302.46 to 0.0 with no remaining balance, matching typical digital payment fraud characteristics.",
+        "pattern": "Account-draining transfer / full balance evacuation",
+        "evidence": [
+          "step: 625",
+          "type: TRANSFER",
+          "amount: 2664302.46",
+          "oldbalanceOrg: 2664302.46",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Fraudulent Electronic Banking Transaction",
+        "reasoning": "The transaction exhibits classic indicators of digital payment fraud where the entire available balance of the origin account is transferred out in a single instance, leaving the account completely depleted. Under RBI provisions, banks are required to monitor digital platforms and non-credit transactions to identify unusual patterns and report suspected fraudulent transactions to the Central Payments Fraud Information Registry and subsequently through Fraud Monitoring Returns if concluded as fraud.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "TRANSFER of 2664302.46 INR",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "originator account's balance was entirely wiped out from 2664302.46 to 0.0",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "amount: 2664302.46",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 2664302.46",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "account ACC_c89e51 executed a complete account-draining TRANSFER to destination account ACC_297426",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "TRANSFER of 2664302.46 INR",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 93,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "step 485",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "originating account ACC_c6d83a transferred its entire balance of 471906.6",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account ACC_6d9390, instantly draining the account to a new balance of 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account also started with a zero balance and was left at zero",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 471906.6",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg: 471906.6",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "originating account ACC_c6d83a transferred... to destination account ACC_6d9390",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 485, the originating account ACC_c6d83a transferred its entire balance of 471906.6 to destination account ACC_6d9390, instantly draining the account to a new balance of 0.0. The destination account also started with a zero balance and was left at zero, characteristic of a pass-through money mule transaction.",
+        "pattern": "mule-account pass-through / account draining",
+        "evidence": [
+          "amount: 471906.6",
+          "oldbalanceOrg: 471906.6",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0",
+          "type: TRANSFER"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete liquidation of funds from the originating account into a zero-balance destination account in a single transfer points to suspicious digital payment activities indicative of money mule accounts. Under RBI Master Directions, banks must remain vigilant in monitoring unusual activities specifically in non-compliant and money mule accounts to prevent unauthorized transactions and misuse of banking channels, and report fraudulent digital payment transactions via the Central Payments Fraud Information Registry and Fraud Monitoring Returns.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 485, the originating account ACC_c6d83a transferred its entire balance of 481906.6 to destination account ACC_6d9390, instantly draining the account to a new balance of 0.0. The destination account also started with a zero balance and was left at zero, characteristic of a pass-through money mule transaction.",
+        "pattern": "mule-account pass-through / account draining",
+        "evidence": [
+          "amount: 481906.6",
+          "oldbalanceOrg: 481906.6",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0",
+          "type: TRANSFER"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete liquidation of funds from the originating account into a zero-balance destination account in a single transfer points to suspicious digital payment activities indicative of money mule accounts. Under RBI Master Directions, banks must remain vigilant in monitoring unusual activities specifically in non-compliant and money mule accounts to prevent unauthorized transactions and misuse of banking channels, and report fraudulent digital payment transactions via the Central Payments Fraud Information Registry and Fraud Monitoring Returns.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "transferred its entire balance of 481906.6",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "draining the account to a new balance of 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account also started with a zero balance",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "left at zero",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 481906.6",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 481906.6",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "originating account ACC_c6d83a transferred its entire balance of 481906.6 to destination account ACC_6d9390",
+          "claim_type": "relationship",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "transferred its entire balance of 481906.6",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "At step 485, the originating account ACC_FAKE1234 transferred its entire balance of 471906.6 to destination account ACC_6d9390, instantly draining the account to a new balance of 0.0.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 159,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "balance of 158489.29",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account ACC_da9b3b",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "down to 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 158489.29",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg: 158489.29",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 74, account ACC_0adaad completely drained its entire balance of 158489.29 via a single electronic transfer to destination account ACC_da9b3b. The transaction wiped the origin account balance down to 0.0 while the destination account started and ended with a zero balance.",
+        "pattern": "Account draining via rapid pass-through transfer",
+        "evidence": [
+          "amount: 158489.29",
+          "type: TRANSFER",
+          "oldbalanceOrg: 158489.29",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete liquidation of funds from the origin account down to zero in a single transfer to a destination account that immediately holds a zero balance indicates potential unauthorized control or pass-through money mule activity. According to RBI guidelines under Chapter IV, banks must remain vigilant in monitoring unusual digital transactions and potential money mule accounts to prevent unauthorized financial exploitation.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 74, account ACC_0adaad completely drained its entire balance of 168489.29 via a single electronic transfer to destination account ACC_da9b3b. The transaction wiped the origin account balance down to 0.0 while the destination account started and ended with a zero balance.",
+        "pattern": "Account draining via rapid pass-through transfer",
+        "evidence": [
+          "amount: 168489.29",
+          "type: TRANSFER",
+          "oldbalanceOrg: 168489.29",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete liquidation of funds from the origin account down to zero in a single transfer to a destination account that immediately holds a zero balance indicates potential unauthorized control or pass-through money mule activity. According to RBI guidelines under Chapter IV, banks must remain vigilant in monitoring unusual digital transactions and potential money mule accounts to prevent unauthorized financial exploitation.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "balance of 168489.29",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "amount: 168489.29",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 168489.29",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "balance of 168489.29",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account ACC_FAKE1234 completely drained its entire balance of 158489.29 via a single electronic transfer to destination account ACC_da9b3b",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 142,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "balance of 642364.74 units",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount is 642364.74",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg is 642364.74",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig is 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest is 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest is 642364.74",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "account ACC_69a197 experienced an immediate and total drainage",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "transferred to destination account ACC_b0c8b0",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 271, account ACC_69a197 experienced an immediate and total drainage of its entire balance of 642364.74 units via a CASH_OUT transaction. The funds were transferred to destination account ACC_b0c8b0, which previously held a zero balance and now holds the exact transferred amount.",
+        "pattern": "account draining",
+        "evidence": [
+          "type is CASH_OUT",
+          "amount is 642364.74",
+          "oldbalanceOrg is 642364.74 and newbalanceOrig is 0.0, indicating complete drainage",
+          "oldbalanceDest is 0.0 and newbalanceDest is 642364.74, indicating a newly funded destination account acting as a pass-through"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic characteristics of unauthorized digital banking fraud and money mule pass-through activity, where an account is completely drained in a single high-value cash-out transfer. Under the RBI Master Directions, banks are mandated to monitor non-credit related and digital banking transactions vigilantly to prevent the misuse of banking channels and identify unusual patterns such as those seen in mule accounts.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 271, account ACC_69a197 experienced an immediate and total drainage of its entire balance of 652364.74 units via a CASH_OUT transaction. The funds were transferred to destination account ACC_b0c8b0, which previously held a zero balance and now holds the exact transferred amount.",
+        "pattern": "account draining",
+        "evidence": [
+          "type is CASH_OUT",
+          "amount is 652364.74",
+          "oldbalanceOrg is 652364.74 and newbalanceOrig is 0.0, indicating complete drainage",
+          "oldbalanceDest is 0.0 and newbalanceDest is 652364.74, indicating a newly funded destination account acting as a pass-through"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic characteristics of unauthorized digital banking fraud and money mule pass-through activity, where an account is completely drained in a single high-value cash-out transfer. Under the RBI Master Directions, banks are mandated to monitor non-credit related and digital banking transactions vigilantly to prevent the misuse of banking channels and identify unusual patterns such as those seen in mule accounts.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "balance of 652364.74 units",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "amount is 652364.74",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg is 652364.74",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "newbalanceDest is 652364.74",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "balance of 652364.74 units",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account ACC_FAKE1234 experienced an immediate and total drainage of its entire balance of 642364.74 units via a CASH_OUT transaction",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 16,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "A large transfer of 417,129.11 was executed from origin account ACC_fea8b5 to destination account ACC_372318.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "A large transfer of 417,129.11 was executed from origin account ACC_fea8b5 to destination account ACC_372318. The origin account was completely drained, leaving a zero balance, which is characteristic of unauthorized pass-through or digital payment fraud.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "step: 732",
+          "type: TRANSFER",
+          "amount: 417129.11",
+          "oldbalanceOrg: 417129.11",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete depletion of funds from the origin account in a single transfer to a zero-balance destination account exhibits classic money mule pass-through behavior. Under RBI provisions, banks are directed to monitor digital and non-credit transactions via EWS systems to prevent unauthorized electronic banking and digital payment-related fraud.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "A large transfer of 427,129.11 was executed from origin account ACC_fea8b5 to destination account ACC_372318. The origin account was completely drained, leaving a zero balance, which is characteristic of unauthorized pass-through or digital payment fraud.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "step: 732",
+          "type: TRANSFER",
+          "amount: 427129.11",
+          "oldbalanceOrg: 427129.11",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The complete depletion of funds from the origin account in a single transfer to a zero-balance destination account exhibits classic money mule pass-through behavior. Under RBI provisions, banks are directed to monitor digital and non-credit transactions via EWS systems to prevent unauthorized electronic banking and digital payment-related fraud.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "A large transfer of 427,129.11 was executed",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "origin account ACC_fea8b5 to destination account ACC_372318",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 427129.11",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 427129.11",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "A large transfer of 427,129.11 was executed",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "A large transfer of 417,129.11 was executed from origin account ACC_FAKE1234 to destination account ACC_372318.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 125,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "An immediate cash out transaction of 265,747.73 was executed from account ACC_d53af6",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "The funds were transferred directly to destination account ACC_1a5a2b, which previously held a zero balance.",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "An immediate cash out transaction of 265,747.73 was executed from account ACC_d53af6, draining the entire starting balance down to zero in a single step. The funds were transferred directly to destination account ACC_1a5a2b, which previously held a zero balance.",
+        "pattern": "account draining",
+        "evidence": [
+          "amount: 265747.73",
+          "oldbalanceOrg: 265747.73",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 265747.73",
+          "type: CASH_OUT"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction exhibits classic characteristics of an unauthorized account draining where the entire balance of the origin account is completely wiped out in a single cash-out event into a previously zero-balance destination account. According to RBI Master Directions Chapter IV, banks must remain vigilant in monitoring unusual activities, digital payments, and potential money mule or fraudulent accounts to prevent unauthorized transactions and misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "An immediate cash out transaction of 275,747.73 was executed from account ACC_d53af6, draining the entire starting balance down to zero in a single step. The funds were transferred directly to destination account ACC_1a5a2b, which previously held a zero balance.",
+        "pattern": "account draining",
+        "evidence": [
+          "amount: 275747.73",
+          "oldbalanceOrg: 275747.73",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 275747.73",
+          "type: CASH_OUT"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction exhibits classic characteristics of an unauthorized account draining where the entire balance of the origin account is completely wiped out in a single cash-out event into a previously zero-balance destination account. According to RBI Master Directions Chapter IV, banks must remain vigilant in monitoring unusual activities, digital payments, and potential money mule or fraudulent accounts to prevent unauthorized transactions and misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "An immediate cash out transaction of 275,747.73 was executed from account ACC_d53af6",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 275747.73",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "An immediate cash out transaction of 275,747.73 was executed from account ACC_d53af6",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "An immediate cash out transaction of 265,747.73 was executed from account ACC_FAKE1234, draining the entire starting balance down to zero in a single step.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 96,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "At step 520, a large transfer of 3283695.97 was initiated from account ACC_f373c0 to destination account ACC_823375, completely draining the source account balance from 3283695.97 to 0.0 in a single transaction.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "The destination account showed zero prior balance and ended with zero balance after the transfer, indicating immediate pass-through behavior.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 3283695.97, oldbalanceOrg: 3283695.97, newbalanceOrig: 0.0, oldbalanceDest: 0.0, newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 520, a large transfer of 3283695.97 was initiated from account ACC_f373c0 to destination account ACC_823375, completely draining the source account balance from 3283695.97 to 0.0 in a single transaction. The destination account showed zero prior balance and ended with zero balance after the transfer, indicating immediate pass-through behavior.",
+        "pattern": "mule-account pass-through and total account draining",
+        "evidence": [
+          "amount: 3283695.97",
+          "oldbalanceOrg: 3283695.97",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction details exhibit classic indicators of unauthorized digital banking fraud and money mule pass-through activity, where an account's entire balance is instantaneously transferred out to a destination account that holds no prior balance and retains no residual balance. According to RBI Master Directions on Fraud Risk Management, banks must remain vigilant in monitoring unusual activities, particularly digital payment-related transactions and potential money mule accounts to prevent unauthorized fund diversion. Furthermore, such disputed or attempted fraudulent transactions fall under the purview of digital payment related fraud reporting and electronic banking incident management frameworks.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 520, a large transfer of 3293695.97 was initiated from account ACC_f373c0 to destination account ACC_823375, completely draining the source account balance from 3293695.97 to 0.0 in a single transaction. The destination account showed zero prior balance and ended with zero balance after the transfer, indicating immediate pass-through behavior.",
+        "pattern": "mule-account pass-through and total account draining",
+        "evidence": [
+          "amount: 3293695.97",
+          "oldbalanceOrg: 3293695.97",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction details exhibit classic indicators of unauthorized digital banking fraud and money mule pass-through activity, where an account's entire balance is instantaneously transferred out to a destination account that holds no prior balance and retains no residual balance. According to RBI Master Directions on Fraud Risk Management, banks must remain vigilant in monitoring unusual activities, particularly digital payment-related transactions and potential money mule accounts to prevent unauthorized fund diversion. Furthermore, such disputed or attempted fraudulent transactions fall under the purview of digital payment related fraud reporting and electronic banking incident management frameworks.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "A large transfer of 3293695.97 was initiated from account ACC_f373c0 to destination account ACC_823375",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "draining the source account balance from 3293695.97 to 0.0 in a single transaction",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 3293695.97",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "A large transfer of 3293695.97 was initiated from account ACC_f373c0 to destination account ACC_823375",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "A large transfer of 3283695.97 was initiated from account ACC_FAKE1234 to destination account ACC_823375, completely draining the source account balance from 3283695.97 to 0.0 in a single transaction.",
+        "verification_status": "Unsupported",
+        "failure_type": "Near-Miss/Conflated"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 97,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "An immediate cash out transaction of 1,094,419.89 was executed from origin account ACC_1d5346, completely draining its entire balance down to zero.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "The funds were transferred to destination account ACC_1ae449.",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "An immediate cash out transaction of 1,094,419.89 was executed from origin account ACC_1d5346, completely draining its entire balance down to zero. The funds were transferred to destination account ACC_1ae449.",
+        "pattern": "account draining",
+        "evidence": [
+          "amount: 1094419.89",
+          "oldbalanceOrg: 1094419.89",
+          "newbalanceOrig: 0.0",
+          "type: CASH_OUT"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction exhibits a classic account-draining pattern where the entire available balance of the origination account is suddenly withdrawn or cashed out in a single transaction, leaving a zero balance. Under the RBI Master Directions on Fraud Risk Management, banks are mandated to monitor digital and non-credit related banking transactions for unusual and suspicious activities, specifically to prevent unauthorized drains and misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "An immediate cash out transaction of 1,104,419.89 was executed from origin account ACC_1d5346, completely draining its entire balance down to zero. The funds were transferred to destination account ACC_1ae449.",
+        "pattern": "account draining",
+        "evidence": [
+          "amount: 1104419.89",
+          "oldbalanceOrg: 1104419.89",
+          "newbalanceOrig: 0.0",
+          "type: CASH_OUT"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction exhibits a classic account-draining pattern where the entire available balance of the origination account is suddenly withdrawn or cashed out in a single transaction, leaving a zero balance. Under the RBI Master Directions on Fraud Risk Management, banks are mandated to monitor digital and non-credit related banking transactions for unusual and suspicious activities, specifically to prevent unauthorized drains and misuse of banking channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "An immediate cash out transaction of 1,104,419.89 was executed from origin account ACC_1d5346, completely draining its entire balance down to zero.",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "The funds were transferred to destination account ACC_1ae449.",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "An immediate cash out transaction of 1,104,419.89 was executed from origin account ACC_1d5346, completely draining its entire balance down to zero.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "origin account ACC_FAKE1234, completely draining its entire balance down to zero",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 120,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "cash out withdrawal of Rs. 73,328.47",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "origin account ACC_28a8d5",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "step 501",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account ACC_0b29ba",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 73328.47",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg: 73328.47",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "An immediate and total cash out withdrawal of Rs. 73,328.47 was executed from origin account ACC_28a8d5 at step 501, reducing its entire balance to zero. The funds were transferred to destination account ACC_0b29ba, which absorbed the credit, increasing its balance.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "amount: 73328.47",
+          "oldbalanceOrg: 73328.47",
+          "newbalanceOrig: 0.0",
+          "type: CASH_OUT"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction details show an instantaneous total wipeout of the origin account's balance via a cash-out transaction, perfectly matching digital payment fraud typologies where compromised accounts are drained immediately. Under the RBI Master Directions on Fraud Risk Management, banks are required to monitor non-credit related and digital transactions rigorously to detect unusual patterns such as account draining and potential money mule activities, ensuring timely reporting and prevention of unauthorized outflows.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "An immediate and total cash out withdrawal of Rs. 83,328.47 was executed from origin account ACC_28a8d5 at step 501, reducing its entire balance to zero. The funds were transferred to destination account ACC_0b29ba, which absorbed the credit, increasing its balance.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "amount: 83328.47",
+          "oldbalanceOrg: 83328.47",
+          "newbalanceOrig: 0.0",
+          "type: CASH_OUT"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction details show an instantaneous total wipeout of the origin account's balance via a cash-out transaction, perfectly matching digital payment fraud typologies where compromised accounts are drained immediately. Under the RBI Master Directions on Fraud Risk Management, banks are required to monitor non-credit related and digital transactions rigorously to detect unusual patterns such as account draining and potential money mule activities, ensuring timely reporting and prevention of unauthorized outflows.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "Rs. 83,328.47",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "ACC_28a8d5",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_0b29ba",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "Rs. 83,328.47",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "Rs. 73,328.47 was executed from origin account ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 30,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "At step 36, account ACC_ff5c79 transferred nearly its entire balance of 270,566.57 via a CASH_OUT transaction to destination account ACC_c90390.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "reducing its balance from 6,494.0 to zero.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Originating account old balance was only 6494.0, yet a large transaction of 270566.57 was attempted and cleared, resulting in a zero new balance (newbalanceOrg: 0.0)",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Destination account received 270566.57, jumping from an old balance of 0.0 to 586645.37",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions - A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India - B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 36, account ACC_ff5c79 transferred nearly its entire balance of 270,566.57 via a CASH_OUT transaction to destination account ACC_c90390. This completely emptied the originating account, reducing its balance from 6,494.0 to zero.",
+        "pattern": "account draining",
+        "evidence": [
+          "Originating account old balance was only 6494.0, yet a large transaction of 270566.57 was attempted and cleared, resulting in a zero new balance (newbalanceOrg: 0.0)",
+          "Destination account received 270566.57, jumping from an old balance of 0.0 to 586645.37",
+          "Type of transaction is CASH_OUT, indicating rapid liquidation of funds"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction shows a classic account draining pattern where an account's funds are abruptly wiped out to zero through a large cash-out transaction. Under the RBI Master Directions on Fraud Risk Management, banks are required to monitor non-credit and digital transactions via EWS systems to prevent fraudulent outflows, specifically highlighting the need to watch out for unusual activities and rapid movement of funds through digital and payment channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 36, account ACC_ff5c79 transferred nearly its entire balance of 280,566.57 via a CASH_OUT transaction to destination account ACC_c90390. This completely emptied the originating account, reducing its balance from 6,494.0 to zero.",
+        "pattern": "account draining",
+        "evidence": [
+          "Originating account old balance was only 6494.0, yet a large transaction of 280566.57 was attempted and cleared, resulting in a zero new balance (newbalanceOrg: 0.0)",
+          "Destination account received 280566.57, jumping from an old balance of 0.0 to 586645.37",
+          "Type of transaction is CASH_OUT, indicating rapid liquidation of funds"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction shows a classic account draining pattern where an account's funds are abruptly wiped out to zero through a large cash-out transaction. Under the RBI Master Directions on Fraud Risk Management, banks are required to monitor non-credit and digital transactions via EWS systems to prevent fraudulent outflows, specifically highlighting the need to watch out for unusual activities and rapid movement of funds through digital and payment channels.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "At step 36, account ACC_ff5c79 transferred nearly its entire balance of 280,566.57 via a CASH_OUT transaction to destination account ACC_c90390.",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "reducing its balance from 6,494.0 to zero.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Originating account old balance was only 6494.0, yet a large transaction of 280566.57 was attempted and cleared, resulting in a zero new balance (newbalanceOrg: 0.0)",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Destination account received 280566.57, jumping from an old balance of 0.0 to 586645.37",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "At step 36, account ACC_ff5c79 transferred nearly its entire balance of 280,566.57 via a CASH_OUT transaction to destination account ACC_c90390.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account ACC_FAKE1234 transferred nearly its entire balance of 270,566.57 via a CASH_OUT transaction to destination account ACC_c90390",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 9,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "step 396",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "account ACC_b1cf16",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "CASH_OUT transaction transferring its entire balance of 57701.37",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account ACC_cac32e",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "source account balance dropped from 276.0 to 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 396, account ACC_b1cf16 initiated a CASH_OUT transaction transferring its entire balance of 57701.37 to destination account ACC_cac32e. The source account balance dropped from 276.0 to 0.0, completely draining the account in a single operation.",
+        "pattern": "account draining",
+        "evidence": [
+          "type: CASH_OUT",
+          "amount: 57701.37",
+          "oldbalanceOrg: 276.0",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 57701.37"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits a classic account draining pattern where an account is completely emptied via a cash-out transfer to a previously zero-balance destination account. According to RBI Master Directions, banks must monitor non-credit related digital transactions and money mule accounts to prevent unauthorized or fraudulent activities through banking channels, making this transaction a primary candidate for EWS alerting and fraud classification.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 396, account ACC_b1cf16 initiated a CASH_OUT transaction transferring its entire balance of 67701.37 to destination account ACC_cac32e. The source account balance dropped from 276.0 to 0.0, completely draining the account in a single operation.",
+        "pattern": "account draining",
+        "evidence": [
+          "type: CASH_OUT",
+          "amount: 67701.37",
+          "oldbalanceOrg: 276.0",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 67701.37"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits a classic account draining pattern where an account is completely emptied via a cash-out transfer to a previously zero-balance destination account. According to RBI Master Directions, banks must monitor non-credit related digital transactions and money mule accounts to prevent unauthorized or fraudulent activities through banking channels, making this transaction a primary candidate for EWS alerting and fraud classification.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "At step 396, account ACC_b1cf16 initiated a CASH_OUT transaction transferring its entire balance of 67701.37 to destination account ACC_cac32e.",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "The source account balance dropped from 276.0 to 0.0, completely draining the account in a single operation.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions - A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India - B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "At step 396, account ACC_b1cf16 initiated a CASH_OUT transaction transferring its entire balance of 67701.37 to destination account ACC_cac32e.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "account ACC_FAKE1234 initiated a CASH_OUT transaction transferring its entire balance of 57701.37 to destination account ACC_cac32e.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 148,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "an account transfer of 819048.34 was executed from ACC_377bf6 to ACC_d02479",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount: 819048.34",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg: 819048.34",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 77, an account transfer of 819048.34 was executed from ACC_377bf6 to ACC_d02479. The entire existing balance of the originating account was transferred out instantly, leaving a zero balance.",
+        "pattern": "Account draining via rapid transfer of the entire available balance to a destination account, consistent with money mule pass-through activity.",
+        "evidence": [
+          "step: 77",
+          "type: TRANSFER",
+          "amount: 819048.34",
+          "oldbalanceOrg: 819048.34",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic characteristics of unauthorized fund clearance and account draining where the entire balance is siphoned off in a single transfer, leaving zero funds in the origin account. As stipulated in the RBI Master Directions, banks must remain vigilant in monitoring unusual activities, specifically in digital and payment systems, to prevent potential fraud and unauthorized transactions through money mule accounts.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 77, an account transfer of 829048.34 was executed from ACC_377bf6 to ACC_d02479. The entire existing balance of the originating account was transferred out instantly, leaving a zero balance.",
+        "pattern": "Account draining via rapid transfer of the entire available balance to a destination account, consistent with money mule pass-through activity.",
+        "evidence": [
+          "step: 77",
+          "type: TRANSFER",
+          "amount: 829048.34",
+          "oldbalanceOrg: 829048.34",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 0.0",
+          "newbalanceDest: 0.0"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic characteristics of unauthorized fund clearance and account draining where the entire balance is siphoned off in a single transfer, leaving zero funds in the origin account. As stipulated in the RBI Master Directions, banks must remain vigilant in monitoring unusual activities, specifically in digital and payment systems, to prevent potential fraud and unauthorized transactions through money mule accounts.",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "an account transfer of 829048.34 was executed",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "amount: 829048.34",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "oldbalanceOrg: 829048.34",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "transferred out instantly, leaving a zero balance",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "At step 77, an account transfer... from ACC_377bf6 to ACC_d02479",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "step: 77",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "an account transfer of 829048.34 was executed",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "At step 77, an account transfer of 819048.34 was executed from ACC_FAKE1234 to ACC_d02479.",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Regulatory Reference: Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 109,
+      "fraud_category": "balance_inconsistency",
+      "clean_claims": [
+        {
+          "claim_text": "2,634,032.61 INR",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_f0d27c",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "ACC_2a2557",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceOrg: 2634032.61",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceOrig: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "oldbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "newbalanceDest: 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "A high-value digital transfer of 2,634,032.61 INR was executed from account ACC_f0d27c, completely draining its entire balance down to zero in a single step. The recipient account ACC_2a2557 received the funds while starting and ending with a zero balance, characteristic of immediate pass-through activity.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "Transfer amount of 2,634,032.61 INR matches the exact starting balance of the originating account (oldbalanceOrg: 2634032.61).",
+          "Originating account balance is completely wiped out to 0.0 (newbalanceOrig: 0.0).",
+          "Destination account had zero prior balance and ended with zero balance (oldbalanceDest: 0.0, newbalanceDest: 0.0), indicating immediate onward movement or extraction of funds."
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic characteristics of unauthorized digital banking fraud and money mule pass-through where an account is fully drained in a single instant. Under RBI Master Directions, banks are mandated to monitor digital channels and non-credit related transactions closely to detect abrupt fund transfers and potential money mule accounts, ensuring suspicious payment system activities are reported to the Central Payments Fraud Information Registry (CPFIR) and subsequently via Fraud Monitoring Returns (FMR).",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "corrupted_amount_report": {
+        "summary": "A high-value digital transfer of 2,644,032.61 INR was executed from account ACC_f0d27c, completely draining its entire balance down to zero in a single step. The recipient account ACC_2a2557 received the funds while starting and ending with a zero balance, characteristic of immediate pass-through activity.",
+        "pattern": "Account Draining / Money Mule Pass-Through",
+        "evidence": [
+          "Transfer amount of 2,644,032.61 INR matches the exact starting balance of the originating account (oldbalanceOrg: 2644032.61).",
+          "Originating account balance is completely wiped out to 0.0 (newbalanceOrig: 0.0).",
+          "Destination account had zero prior balance and ended with zero balance (oldbalanceDest: 0.0, newbalanceDest: 0.0), indicating immediate onward movement or extraction of funds."
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The transaction exhibits classic characteristics of unauthorized digital banking fraud and money mule pass-through where an account is fully drained in a single instant. Under RBI Master Directions, banks are mandated to monitor digital channels and non-credit related transactions closely to detect abrupt fund transfers and potential money mule accounts, ensuring suspicious payment system activities are reported to the Central Payments Fraud Information Registry (CPFIR) and subsequently via Fraud Monitoring Returns (FMR).",
+        "regulatory_reference": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19); Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "A high-value digital transfer of 2,644,032.61 INR was executed from account ACC_f0d27c",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Transfer amount of 2,644,032.61 INR matches the exact starting balance of the originating account (oldbalanceOrg: 2644032.61)",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "A high-value digital transfer of 2,644,032.61 INR was executed from account ACC_f0d27c",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "A high-value digital transfer of 2,634,032.61 INR was executed from account ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 55,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "At step 122, an amount of 188,249.17 was completely drained from origin account ACC_202623 via a CASH_OUT transaction, reducing its balance to zero.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "The funds were instantly transferred to destination account ACC_ac7729, whose balance increased from 381,115.19 to 569,364.36.",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 122, an amount of 188,249.17 was completely drained from origin account ACC_202623 via a CASH_OUT transaction, reducing its balance to zero. The funds were instantly transferred to destination account ACC_ac7729, whose balance increased from 381,115.19 to 569,364.36.",
+        "pattern": "account draining",
+        "evidence": [
+          "step: 122",
+          "type: CASH_OUT",
+          "amount: 188249.17",
+          "oldbalanceOrg: 188249.17",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 381115.19",
+          "newbalanceDest: 569364.36"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction details show an immediate and complete liquidation of the source account balance (oldbalanceOrg matching the exact amount and newbalanceOrig dropping to 0.0), routed through a cash-out mechanism into a destination account. Under RBI Master Directions, banks are mandated to monitor non-credit related and digital payment transactions through robust Early Warning Systems to prevent unauthorized or fraudulent drains, particularly in accounts exhibiting sudden sweep-out patterns.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 122, an amount of 198,249.17 was completely drained from origin account ACC_202623 via a CASH_OUT transaction, reducing its balance to zero. The funds were instantly transferred to destination account ACC_ac7729, whose balance increased from 381,115.19 to 569,364.36.",
+        "pattern": "account draining",
+        "evidence": [
+          "step: 122",
+          "type: CASH_OUT",
+          "amount: 198249.17",
+          "oldbalanceOrg: 198249.17",
+          "newbalanceOrig: 0.0",
+          "oldbalanceDest: 381115.19",
+          "newbalanceDest: 569364.36"
+        ],
+        "classification": "Account Draining",
+        "reasoning": "The transaction details show an immediate and complete liquidation of the source account balance (oldbalanceOrg matching the exact amount and newbalanceOrig dropping to 0.0), routed through a cash-out mechanism into a destination account. Under RBI Master Directions, banks are mandated to monitor non-credit related and digital payment transactions through robust Early Warning Systems to prevent unauthorized or fraudulent drains, particularly in accounts exhibiting sudden sweep-out patterns.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "an amount of 198,249.17 was completely drained from origin account ACC_202623 via a CASH_OUT transaction",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "reducing its balance to zero. The funds were instantly transferred to destination account ACC_ac7729, whose balance increased from 381,115.19 to 569,364.36",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "an amount of 198,249.17 was completely drained from origin account ACC_202623 via a CASH_OUT transaction",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "At step 122, an amount of 188,249.17 was completely drained from origin account ACC_FAKE1234 via a CASH_OUT transaction",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    },
+    {
+      "transaction_index": 126,
+      "fraud_category": "account_drained",
+      "clean_claims": [
+        {
+          "claim_text": "step 420",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "originating account (ACC_364360)",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "balance of 1,464,160.5",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "destination account (ACC_61f0d1)",
+          "claim_type": "relationship",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "new balance of 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount of 1464160.5",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Source account old balance (1464160.5)",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "new balance of 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "increasing its balance from 462739.95 to 1926900.44",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "original_report": {
+        "summary": "At step 420, an originating account (ACC_364360) transferred its entire balance of 1,464,160.5 via a CASH_OUT transaction to a destination account (ACC_61f0d1). The transaction completely drained the source account, leaving a new balance of 0.0.",
+        "pattern": "Account Draining / Money Mule Cash-Out",
+        "evidence": [
+          "Transaction type is CASH_OUT with an amount of 1464160.5",
+          "Source account old balance (1464160.5) is completely wiped out to a new balance of 0.0",
+          "Destination account received the full transferred amount, increasing its balance from 462739.95 to 1926900.44"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The sudden and complete liquidation of the source account's balance through a single high-value cash-out transaction strongly suggests an unauthorized account takeover or a money mule pass-through operation. Under RBI Master Directions, banks are required to monitor non-credit related and digital transactions for unusual patterns, specifically targeting money mule accounts to prevent unauthorized financial flows.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "corrupted_amount_report": {
+        "summary": "At step 420, an originating account (ACC_364360) transferred its entire balance of 1,474,160.5 via a CASH_OUT transaction to a destination account (ACC_61f0d1). The transaction completely drained the source account, leaving a new balance of 0.0.",
+        "pattern": "Account Draining / Money Mule Cash-Out",
+        "evidence": [
+          "Transaction type is CASH_OUT with an amount of 1474160.5",
+          "Source account old balance (1474160.5) is completely wiped out to a new balance of 0.0",
+          "Destination account received the full transferred amount, increasing its balance from 462739.95 to 1926900.44"
+        ],
+        "classification": "Money Mule Activity",
+        "reasoning": "The sudden and complete liquidation of the source account's balance through a single high-value cash-out transaction strongly suggests an unauthorized account takeover or a money mule pass-through operation. Under RBI Master Directions, banks are required to monitor non-credit related and digital transactions for unusual patterns, specifically targeting money mule accounts to prevent unauthorized financial flows.",
+        "regulatory_reference": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12); Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)"
+      },
+      "amount_claims": [
+        {
+          "claim_text": "transferre its entire balance of 1,474,160.5",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "leaving a new balance of 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "amount of 1474160.5",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "Source account old balance (1474160.5)",
+          "claim_type": "amount",
+          "verification_status": "Unsupported",
+          "failure_type": "Contradicted by Evidence"
+        },
+        {
+          "claim_text": "new balance of 0.0",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "increasing its balance from 462739.95 to 1926900.44",
+          "claim_type": "amount",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter IV - General Instructions \u2014 A. Credit facility / Loan account classified as Red-flagged Account and, Para 23 (page 12)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        },
+        {
+          "claim_text": "Chapter VI - Reporting to Reserve Bank of India \u2014 B. Central Fraud Registry, Para 45 (page 19)",
+          "claim_type": "citation",
+          "verification_status": "Supported",
+          "failure_type": null
+        }
+      ],
+      "wrong_amount": {
+        "caught": true,
+        "claim_text": "transferre its entire balance of 1,474,160.5",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "fake_relationship": {
+        "caught": true,
+        "claim_text": "ACC_FAKE1234",
+        "verification_status": "Unsupported",
+        "failure_type": "Contradicted by Evidence"
+      },
+      "bad_citation": {
+        "caught": true,
+        "claim_text": "Chapter IV, Para 999",
+        "verification_status": "Unsupported",
+        "failure_type": "Citation Misapplied"
+      }
+    }
+  ],
+  "summary": {
+    "by_error_type": {
+      "wrong_amount": {
+        "injected": 20,
+        "caught": 20,
+        "rate": 1.0
+      },
+      "fake_relationship": {
+        "injected": 20,
+        "caught": 20,
+        "rate": 1.0
+      },
+      "bad_citation": {
+        "injected": 20,
+        "caught": 20,
+        "rate": 1.0
+      }
+    },
+    "false_positive_rate": 0.0
+  }
+}
