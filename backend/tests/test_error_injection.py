@@ -3,7 +3,11 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from backend.experiments.error_injection import _was_caught, inject_wrong_amount, run_experiment
+from backend.experiments.error_injection import (
+    _was_caught,
+    inject_wrong_amount,
+    run_experiment,
+)
 
 
 class WrongAmountInjectionTests(unittest.TestCase):
@@ -18,15 +22,19 @@ class WrongAmountInjectionTests(unittest.TestCase):
         corrupted = inject_wrong_amount(report, 73328.47)
 
         self.assertEqual(
-            corrupted["summary"], "Transferred ₹83,328.47, then repeated 83328.47; step 120."
+            corrupted["summary"],
+            "Transferred ₹83,328.47, then repeated 83328.47; step 120.",
         )
         self.assertEqual(corrupted["reasoning"], "The amount was 83,328.47.")
         self.assertEqual(corrupted["evidence"][0], "Amount: ₹83,328.47")
         self.assertEqual(corrupted["evidence"][1], "Other amount: 83,328.47")
         self.assertEqual(
-            report["summary"], "Transferred ₹73,328.47, then repeated 73328.47; step 120."
+            report["summary"],
+            "Transferred ₹73,328.47, then repeated 73328.47; step 120.",
         )
-        self.assertEqual(corrupted["pattern"], "Para 23 and account C7332847 are unrelated.")
+        self.assertEqual(
+            corrupted["pattern"], "Para 23 and account C7332847 are unrelated."
+        )
 
     def test_rejects_report_without_a_safe_amount_token(self):
         with self.assertRaisesRegex(ValueError, "Could not safely inject wrong amount"):
@@ -64,7 +72,13 @@ class WrongAmountInjectionTests(unittest.TestCase):
         }
         verify.side_effect = [
             [],  # clean report
-            [{"claim_text": "amount 73,328.47", "verification_status": "Supported", "failure_type": None}],
+            [
+                {
+                    "claim_text": "amount 73,328.47",
+                    "verification_status": "Supported",
+                    "failure_type": None,
+                }
+            ],
             [],  # fake relationship
             [],  # bad citation
         ]

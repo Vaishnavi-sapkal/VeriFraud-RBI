@@ -39,7 +39,9 @@ _AMOUNT_TOKEN = re.compile(
 _RAW_ACCOUNT_ID = re.compile(r"\b[CM]\d+\b")
 
 
-def _replace_amount_tokens(text: str, real_amount: Decimal, wrong_amount: Decimal) -> tuple[str, int]:
+def _replace_amount_tokens(
+    text: str, real_amount: Decimal, wrong_amount: Decimal
+) -> tuple[str, int]:
     """Replace exact numeric representations of one amount, preserving formatting."""
     replacements = 0
 
@@ -61,19 +63,13 @@ def _replace_amount_tokens(text: str, real_amount: Decimal, wrong_amount: Decima
 
 
 def inject_wrong_amount(report: dict, real_amount) -> dict:
-    """Replace every exact report occurrence of ``real_amount`` with +10,000.
-
-    Only standalone decimal-number tokens are considered, so IDs, paragraph
-    numbers, and different amounts are not changed. Comma and currency formats
-    are preserved because the numeric token is replaced, not its surrounding text.
-    """
     try:
         real_decimal = Decimal(str(real_amount))
     except (InvalidOperation, ValueError) as exc:
         raise ValueError(f"Invalid real amount for injection: {real_amount!r}") from exc
 
     corrupted = copy.deepcopy(report)
-    wrong_decimal = real_decimal + Decimal("10000")
+    wrong_decimal = real_decimal + Decimal(10000)
     replacements = 0
 
     for field in ["summary", "pattern", "reasoning"]:
@@ -86,7 +82,9 @@ def inject_wrong_amount(report: dict, real_amount) -> dict:
 
     evidence = corrupted.get("evidence", [])
     if not isinstance(evidence, list):
-        raise ValueError("Could not safely inject wrong amount: report evidence is not a list")
+        raise ValueError(
+            "Could not safely inject wrong amount: report evidence is not a list"
+        )
     for i, item in enumerate(evidence):
         if isinstance(item, str):
             corrupted["evidence"][i], count = _replace_amount_tokens(
@@ -102,7 +100,6 @@ def inject_wrong_amount(report: dict, real_amount) -> dict:
 
 
 def _redact_report_for_diagnostics(report: dict, transaction: dict) -> dict:
-    """Keep diagnostics useful without persisting source account identifiers."""
     raw_accounts = {
         str(transaction[key])
         for key in ("nameOrig", "nameDest")
@@ -159,8 +156,7 @@ def inject_fake_relationship(
                 )
                 return corrupted
 
-    # If the report doesn't mention account IDs, add the
-    # deliberately false relationship to the summary.
+
     corrupted["summary"] += (
         f" The funds were sent to destination account {fake_account}."
     )
@@ -178,8 +174,6 @@ def inject_bad_citation(report: dict, real_provisions: list[dict]) -> dict:
 
 
 def _extract_numbers(text: str) -> list[float]:
-    """Pull every number out of a string, handling comma-separated formats
-    like '2,51,225.38' or '829,048.34'."""
     matches = re.findall(r"[\d,]+\.?\d*", text)
     numbers = []
     for m in matches:
@@ -192,9 +186,6 @@ def _extract_numbers(text: str) -> list[float]:
 
 
 def _was_caught(claims: list[dict], target, tolerance: float = 0.01) -> dict:
-    """Check if any Unsupported claim's text matches the injected marker.
-    If target is numeric, compares extracted numbers (handles comma formatting).
-    If target is a string, does a plain substring search."""
     for claim in claims:
         if claim["verification_status"] != "Unsupported":
             continue
@@ -229,7 +220,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
     df = pd.read_csv("backend/data/flagged_transactions.csv")
     sample = df.sample(
         n=min(n_transactions * 2, len(df)), random_state=42
-    )  # oversample, since some rows won't be suspicious
+    )
 
     results = []
     processed = 0
@@ -241,7 +232,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
         transaction = row.to_dict()
         flags = detect(transaction)
         if not flags["suspicious"]:
-            continue  # only investigate transactions that got flagged
+            continue
 
         try:
             provisions = retrieve(flags["fraud_category"])
@@ -251,10 +242,10 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
 
             report = _call_with_retry(draft, llm_txn, provisions)
 
-            # --- control: verify the CLEAN report ---
+            #control: verify the CLEAN report
             clean_claims = _call_with_retry(verify, report, llm_txn, provisions)
 
-            # --- wrong amount ---
+            #wrong amount
             wrong_amount = round(transaction["amount"] + 10000, 2)
             corrupted_amount_report = inject_wrong_amount(report, transaction["amount"])
             amount_claims = _call_with_retry(
@@ -262,7 +253,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
             )
             amount_result = _was_caught(amount_claims, wrong_amount)
 
-            # --- fake relationship ---
+            #fake relationship
             corrupted_rel_report = inject_fake_relationship(
                 report, llm_txn["nameOrig"], llm_txn["nameDest"]
             )
@@ -271,7 +262,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
             )
             rel_result = _was_caught(rel_claims, "ACC_FAKE1234")
 
-            # --- bad citation ---
+            #bad citation
             corrupted_citation_report = inject_bad_citation(report, provisions)
             citation_claims = _call_with_retry(
                 verify, corrupted_citation_report, llm_txn, provisions
@@ -283,9 +274,10 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
                     "transaction_index": int(row.name),
                     "fraud_category": flags["fraud_category"],
                     "clean_claims": clean_claims,
-                    # draft() only receives llm_txn, whose account IDs are masked.
-                    # Redact once more before persistence as a defence in depth measure.
-                    "original_report": _redact_report_for_diagnostics(report, transaction),
+
+                    "original_report": _redact_report_for_diagnostics(
+                        report, transaction
+                    ),
                     "corrupted_amount_report": _redact_report_for_diagnostics(
                         corrupted_amount_report, transaction
                     ),
@@ -298,7 +290,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
 
             processed += 1
             print(f"Processed {processed}/{n_transactions}...")
-            time.sleep(20)  # small pause to avoid hammering the API
+            time.sleep(20)
 
         except Exception as e:
             print(f"Skipping a transaction due to error: {e}")
