@@ -1,4 +1,5 @@
 from pathlib import Path
+from functools import lru_cache
 
 import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
@@ -17,6 +18,14 @@ CATEGORY_QUERY_MAP = {
 }
 
 
+@lru_cache(maxsize=1)
+def _collection():
+    """Open the persistent collection once per server process."""
+    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    embedding_function = SentenceTransformerEmbeddingFunction(model_name=MODEL_NAME)
+    return client.get_collection(name=COLLECTION_NAME, embedding_function=embedding_function)
+
+
 def retrieve(category: str) -> list[dict[str, str]]:
     raw_query = category.strip()
     if not raw_query:
@@ -28,12 +37,7 @@ def retrieve(category: str) -> list[dict[str, str]]:
 
     query = CATEGORY_QUERY_MAP.get(raw_query, raw_query)
 
-    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
-    embedding_function = SentenceTransformerEmbeddingFunction(model_name=MODEL_NAME)
-    collection = client.get_collection(
-        name=COLLECTION_NAME,
-        embedding_function=embedding_function,
-    )
+    collection = _collection()
     results = collection.query(
         query_texts=[query],
         n_results=min(TOP_K, collection.count()),

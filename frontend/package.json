@@ -1,0 +1,9 @@
+{
+  "name": "verifraud-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc -b && vite build", "preview": "vite preview" },
+  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "typescript": "latest", "react": "latest", "react-dom": "latest" },
+  "devDependencies": { "tailwindcss": "^3.4.17", "postcss": "^8.4.49", "autoprefixer": "^10.4.20", "@types/node": "latest", "@types/react": "latest", "@types/react-dom": "latest" }
+}

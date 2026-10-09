@@ -6,10 +6,6 @@ from decimal import Decimal, InvalidOperation
 
 import pandas as pd
 
-from backend.agents.detection import detect
-from backend.agents.investigation import draft
-from backend.agents.retrieval import retrieve
-from backend.agents.verification import verify
 from backend.utils.privacy import mask_pii
 
 
@@ -217,6 +213,12 @@ def _was_caught(claims: list[dict], target, tolerance: float = 0.01) -> dict:
 
 
 def run_experiment(n_transactions: int = 20) -> list[dict]:
+    # Lazy imports let the API serve precomputed lab data without a Gemini client.
+    from backend.agents.detection import detect
+    from backend.agents.investigation import draft
+    from backend.agents.retrieval import retrieve
+    from backend.agents.verification import verify
+
     df = pd.read_csv("backend/data/flagged_transactions.csv")
     sample = df.sample(
         n=min(n_transactions * 2, len(df)), random_state=42
