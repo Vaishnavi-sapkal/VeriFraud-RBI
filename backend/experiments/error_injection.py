@@ -5,7 +5,6 @@ import time
 from decimal import Decimal, InvalidOperation
 
 import pandas as pd
-
 from backend.utils.privacy import mask_pii
 
 
@@ -152,7 +151,6 @@ def inject_fake_relationship(
                 )
                 return corrupted
 
-
     corrupted["summary"] += (
         f" The funds were sent to destination account {fake_account}."
     )
@@ -164,7 +162,7 @@ def inject_bad_citation(report: dict, real_provisions: list[dict]) -> dict:
 
     corrupted = copy.deepcopy(report)
 
-    corrupted["regulatory_reference"] = "Chapter IV, Para 999 (fabricated)"
+    corrupted["regulatory_reference"] = "Chapter IV, Para 999"
 
     return corrupted
 
@@ -220,9 +218,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
     from backend.agents.verification import verify
 
     df = pd.read_csv("backend/data/flagged_transactions.csv")
-    sample = df.sample(
-        n=min(n_transactions * 2, len(df)), random_state=42
-    )
+    sample = df.sample(n=min(n_transactions * 2, len(df)), random_state=42)
 
     results = []
     processed = 0
@@ -244,10 +240,10 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
 
             report = _call_with_retry(draft, llm_txn, provisions)
 
-            #control: verify the CLEAN report
+            # control: verify the CLEAN report
             clean_claims = _call_with_retry(verify, report, llm_txn, provisions)
 
-            #wrong amount
+            # wrong amount
             wrong_amount = round(transaction["amount"] + 10000, 2)
             corrupted_amount_report = inject_wrong_amount(report, transaction["amount"])
             amount_claims = _call_with_retry(
@@ -255,7 +251,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
             )
             amount_result = _was_caught(amount_claims, wrong_amount)
 
-            #fake relationship
+            # fake relationship
             corrupted_rel_report = inject_fake_relationship(
                 report, llm_txn["nameOrig"], llm_txn["nameDest"]
             )
@@ -264,7 +260,7 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
             )
             rel_result = _was_caught(rel_claims, "ACC_FAKE1234")
 
-            #bad citation
+            # bad citation
             corrupted_citation_report = inject_bad_citation(report, provisions)
             citation_claims = _call_with_retry(
                 verify, corrupted_citation_report, llm_txn, provisions
@@ -276,7 +272,6 @@ def run_experiment(n_transactions: int = 20) -> list[dict]:
                     "transaction_index": int(row.name),
                     "fraud_category": flags["fraud_category"],
                     "clean_claims": clean_claims,
-
                     "original_report": _redact_report_for_diagnostics(
                         report, transaction
                     ),
